@@ -1,31 +1,42 @@
-### ⚡ GoldenMatch
+### GoldenMatch
 
 [![PyPI](https://img.shields.io/pypi/v/goldenmatch?color=d4a017&label=PyPI)](https://pypi.org/project/goldenmatch/)
 
 **Getting Started**
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
-- [Zero-Config Mode](Quick-Start#1-simplest-usage-zero-config)
+- [Configuration](Configuration)
+- [CLI Reference](CLI-Reference)
 
 **Core Concepts**
 - [Pipeline Overview](Pipeline-Overview)
 - [Blocking Strategies](Blocking-Strategies)
+- [Scoring](Scoring)
+- [Python API](Python-API)
 
-**Features**
-- [Interactive TUI](Interactive-TUI)
-- [GPU Routing & Vertex AI](GPU-Routing)
-- [Database Integration](Database-Integration)
+**AI Integration**
+- [MCP Server (30 tools)](MCP-Server)
+- [ER Agent / A2A (10 skills)](ER-Agent)
 - [LLM Boost](LLM-Boost)
+
+**Advanced**
+- [PPRL](PPRL)
+- [Domain Packs](Domain-Packs)
+- [Streaming / CDC](Streaming)
+- [Database Integration](Database-Integration)
+- [GPU & Vertex AI](GPU-Routing)
+- [REST API](Rest-Api)
+- [Interactive TUI](Interactive-TUI)
+- [Evaluation](Evaluation)
 
 **Reference**
 - [Benchmarks](Benchmarks)
-- [Comparison vs Others](Comparison)
+- [Comparison](Comparison)
 - [Architecture](Architecture)
-- [CLI Reference](Home#cli-commands)
 
 ---
 
 ```
 pip install goldenmatch
-goldenmatch demo
+goldenmatch dedupe data.csv
 ```
