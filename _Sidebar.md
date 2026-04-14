@@ -1,6 +1,7 @@
 ### GoldenMatch
 
 [![PyPI](https://img.shields.io/pypi/v/goldenmatch?color=d4a017&label=PyPI)](https://pypi.org/project/goldenmatch/)
+[![npm](https://img.shields.io/npm/v/goldenmatch?color=339933&label=npm)](https://www.npmjs.com/package/goldenmatch)
 
 **Getting Started**
 - [Installation](Installation)
@@ -13,6 +14,7 @@
 - [Blocking Strategies](Blocking-Strategies)
 - [Scoring](Scoring)
 - [Python API](Python-API)
+- [TypeScript API](TypeScript-API)
 
 **AI Integration**
 - [MCP Server (30 tools)](MCP-Server)
@@ -38,5 +40,5 @@
 
 ```
 pip install goldenmatch
-goldenmatch dedupe data.csv
+npm install goldenmatch
 ```
