@@ -7,6 +7,7 @@
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
 - [Configuration](Configuration)
+- [Verification](Verification) · *new in v1.5*
 - [CLI Reference](CLI-Reference)
 
 **Core Concepts**

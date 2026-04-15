@@ -14,6 +14,7 @@ goldenmatch dedupe customers.csv
 | [Installation](Installation) | pip install with optional extras |
 | [Quick Start](Quick-Start) | 6 usage scenarios from zero-config to evaluation |
 | [Configuration](Configuration) | Full YAML config reference |
+| [Verification](Verification) | *New in v1.5.* Preflight + postflight safety net around auto-config |
 | [CLI Reference](CLI-Reference) | All 21+ CLI commands |
 
 ## Core Concepts
