@@ -9,6 +9,12 @@
 - [Airflow DAGs](Airflow-DAGs)
 - [Master MCP Aggregator](Master-MCP-Aggregator)
 
+**Suite Packages**
+- [GoldenCheck](GoldenCheck) · data quality
+- [GoldenFlow](GoldenFlow) · transforms
+- [GoldenPipe](GoldenPipe) · orchestrator
+- [InferMap](InferMap) · schema mapping
+
 **Getting Started**
 - [Installation](Installation)
 - [Quick Start](Quick-Start)

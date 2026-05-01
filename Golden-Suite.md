@@ -6,15 +6,15 @@ This repository is now the **monorepo** for the entire Golden Suite — five Pyt
 
 ## Suite at a glance
 
-| Package | What | Install |
-|---|---|---|
-| **goldenmatch** | Zero-config entity resolution | `pip install goldenmatch` · `npm i goldenmatch` |
-| **goldencheck** | Data-quality scanning | `pip install goldencheck` |
-| **goldenflow** | Transforms & standardizers | `pip install goldenflow` |
-| **goldenpipe** | Orchestrator (Check → Flow → Match) | `pip install goldenpipe` |
-| **infermap** | Schema mapping engine | `pip install infermap` · `npm i infermap` |
-| **goldensuite-mcp** | Master MCP server (every Suite tool) | `pip install goldensuite-mcp` |
-| **goldenmatch-extensions** | Postgres pgrx + DuckDB UDFs | source build |
+| Package | What | Wiki page | Install |
+|---|---|---|---|
+| **goldenmatch** | Zero-config entity resolution | [Home](Home) | `pip install goldenmatch` · `npm i goldenmatch` |
+| **goldencheck** | Data-quality scanning | [GoldenCheck](GoldenCheck) | `pip install goldencheck` |
+| **goldenflow** | Transforms & standardizers | [GoldenFlow](GoldenFlow) | `pip install goldenflow` |
+| **goldenpipe** | Orchestrator (Check → Flow → Match) | [GoldenPipe](GoldenPipe) | `pip install goldenpipe` |
+| **infermap** | Schema mapping engine | [InferMap](InferMap) | `pip install infermap` · `npm i infermap` |
+| **goldensuite-mcp** | Master MCP server (every Suite tool) | [Master MCP Aggregator](Master-MCP-Aggregator) | `pip install goldensuite-mcp` |
+| **goldenmatch-extensions** | Postgres pgrx + DuckDB UDFs | — | source build |
 
 ## New surfaces
 
