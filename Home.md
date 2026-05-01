@@ -7,6 +7,8 @@ pip install goldenmatch
 goldenmatch dedupe customers.csv
 ```
 
+> **🟡 Now part of the Golden Suite monorepo.** This repo also hosts GoldenCheck, GoldenFlow, GoldenPipe, InferMap, the Rust extensions, the dbt package, and the GitHub Action — see **[Golden Suite](Golden-Suite)**, **[Containers](Containers)**, **[Airflow DAGs](Airflow-DAGs)**, and **[Master MCP Aggregator](Master-MCP-Aggregator)** for the suite-wide additions.
+
 ## Getting Started
 
 | Page | What you'll learn |

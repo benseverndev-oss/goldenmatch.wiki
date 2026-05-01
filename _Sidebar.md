@@ -3,6 +3,12 @@
 [![PyPI](https://img.shields.io/pypi/v/goldenmatch?color=d4a017&label=PyPI)](https://pypi.org/project/goldenmatch/)
 [![npm](https://img.shields.io/npm/v/goldenmatch?color=339933&label=npm)](https://www.npmjs.com/package/goldenmatch)
 
+**🟡 Golden Suite (Monorepo)**
+- [Suite Overview](Golden-Suite)
+- [Containers](Containers)
+- [Airflow DAGs](Airflow-DAGs)
+- [Master MCP Aggregator](Master-MCP-Aggregator)
+
 **Getting Started**
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
