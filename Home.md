@@ -1,62 +1,86 @@
 # GoldenMatch Wiki
 
-**Find duplicate records in 30 seconds. No rules to write, no models to train.**
+**Deduplicate records, match across sources, and maintain golden records.**
 
 ```bash
 pip install goldenmatch
-goldenmatch dedupe customers.csv
+goldenmatch demo
+goldenmatch setup
 ```
-
-> **🟡 Now part of the Golden Suite monorepo.** This repo also hosts GoldenCheck, GoldenFlow, GoldenPipe, InferMap, the Rust extensions, the dbt package, and the GitHub Action — see **[Golden Suite](Golden-Suite)**, **[Containers](Containers)**, **[Airflow DAGs](Airflow-DAGs)**, and **[Master MCP Aggregator](Master-MCP-Aggregator)** for the suite-wide additions.
 
 ## Getting Started
 
 | Page | What you'll learn |
 |------|-------------------|
-| [Installation](Installation) | pip install with optional extras |
-| [Quick Start](Quick-Start) | 6 usage scenarios from zero-config to evaluation |
-| [Configuration](Configuration) | Full YAML config reference |
-| [Verification](Verification) | *New in v1.5.* Preflight + postflight safety net around auto-config |
-| [CLI Reference](CLI-Reference) | All 21+ CLI commands |
+| [Installation](Installation.md) | pip install with optional extras |
+| [Quick Start](Quick-Start.md) | 5 usage scenarios from zero-config to database sync |
+| [Interactive TUI](Interactive-TUI.md) | Gold-themed terminal UI with keyboard shortcuts |
 
 ## Core Concepts
 
 | Page | What it covers |
 |------|----------------|
-| [Pipeline Overview](Pipeline-Overview) | Ingest, Block, Score, Cluster, Golden Records |
-| [Blocking Strategies](Blocking-Strategies) | 8+ strategies: static, adaptive, multi-pass, ANN, canopy, learned |
-| [Scoring](Scoring) | 10+ scorers: exact, Jaro-Winkler, ensemble, embedding, probabilistic |
-| [Python API](Python-API) | `import goldenmatch as gm` — 101 exports |
-
-## AI Integration
-
-| Page | What it does |
-|------|-------------|
-| [MCP Server](MCP-Server) | 30 tools for Claude Desktop, Claude Code, any MCP client |
-| [ER Agent (A2A)](ER-Agent) | 10 skills for autonomous agent-to-agent workflows |
-| [LLM Boost](LLM-Boost) | LLM scoring for borderline pairs ($0.04/dataset) |
+| [Pipeline Overview](Pipeline-Overview.md) | Ingest, Block, Score, Cluster, Golden Records |
+| [Blocking Strategies](Blocking-Strategies.md) | 8+ strategies: static, adaptive, multi-pass, ANN, canopy, learned |
+| [Python API](Python-API) | `import goldenmatch as gm` -- 95 exports, zero-config to advanced |
 
 ## Advanced Features
 
 | Page | What it does |
 |------|-------------|
-| [PPRL](PPRL) | Privacy-preserving record linkage (92.4% F1) |
-| [Domain Packs](Domain-Packs) | 7 built-in rulebooks (healthcare, finance, electronics, ...) |
-| [Streaming](Streaming) | Incremental / CDC record matching |
-| [Database Integration](Database-Integration) | Incremental Postgres sync with golden record versioning |
-| [GPU Routing & Vertex AI](GPU-Routing) | Managed embeddings via Google Cloud |
-| [REST API](Rest-Api) | HTTP API for real-time matching |
-| [Interactive TUI](Interactive-TUI) | Gold-themed terminal UI with keyboard shortcuts |
-| [Evaluation](Evaluation) | Precision/recall/F1 against ground truth |
+| [GPU Routing & Vertex AI](GPU-Routing.md) | Managed embeddings via Google Cloud |
+| [Database Integration](Database-Integration.md) | Incremental Postgres sync with golden record versioning |
+| [LLM Boost](LLM-Boost.md) | Claude/GPT-4 labeling + fine-tuning |
+| [Learning Memory](Learning-Memory) | Persistent corrections + threshold learning (v1.6.0) |
+| [dbt Integration](dbt-Integration.md) | Post-hooks, Postgres sync, Snowflake/BigQuery recipes |
 
 ## Reference
 
 | Page | Details |
 |------|---------|
-| [Benchmarks](Benchmarks) | 97.2% DBLP-ACM, 72.2% Abt-Buy, 92.4% PPRL FEBRL4 |
-| [Comparison](Comparison) | vs Splink, dedupe, RecordLinkage, Zingg |
-| [Architecture](Architecture) | Internal module structure |
+| [Benchmarks](Benchmarks.md) | 97.2% DBLP-ACM, 72.2% Abt-Buy, 92.4% PPRL FEBRL4 |
+| [Comparison](Comparison.md) | vs dedupe, Splink, Zingg, Ditto |
+| [Architecture](Architecture.md) | Project structure and module map |
 
----
+## CLI Commands
 
-**Part of the Golden Suite:** [GoldenCheck](https://github.com/benzsevern/goldencheck) (validate) | [GoldenFlow](https://github.com/benzsevern/goldenflow) (transform) | [GoldenMatch](https://github.com/benzsevern/goldenmatch) (deduplicate) | [GoldenPipe](https://github.com/benzsevern/goldenpipe) (orchestrate)
+| Command | Description |
+|---------|-------------|
+| `goldenmatch demo` | Built-in demo with sample data |
+| `goldenmatch setup` | Interactive setup wizard |
+| `goldenmatch dedupe FILE [...]` | Deduplicate files |
+| `goldenmatch match TARGET --against REF` | Match across files |
+| `goldenmatch sync --table TABLE` | Sync against Postgres |
+| `goldenmatch watch --table TABLE` | Live stream mode |
+| `goldenmatch schedule --every 1h FILE` | Scheduled runs |
+| `goldenmatch serve FILE [...]` | REST API server |
+| `goldenmatch mcp-serve FILE [...]` | MCP server (Claude Desktop) |
+| `goldenmatch rollback RUN_ID` | Undo a previous run |
+| `goldenmatch unmerge RECORD_ID` | Remove a record from its cluster |
+| `goldenmatch runs` | List run history |
+| `goldenmatch init` | Interactive config wizard |
+| `goldenmatch interactive FILE [...]` | Launch TUI |
+| `goldenmatch profile FILE` | Profile data quality |
+| `goldenmatch evaluate FILE --gt GT.csv` | Evaluate against ground truth (P/R/F1) |
+| `goldenmatch incremental BASE --new NEW` | Match new records against existing base |
+| `goldenmatch analyze-blocking FILE` | Analyze and suggest blocking strategies |
+| `goldenmatch label FILE --config --gt` | Interactively label pairs to build ground truth CSV |
+| `goldenmatch config save/load/list/show` | Manage config presets |
+| `goldenmatch memory stats/learn/export/import/show` | Manage Learning Memory store (v1.6.0) |
+| `goldenmatch compare-clusters A.json B.json` | Compare two clustering outcomes (CCMS) |
+| `goldenmatch sensitivity FILE --sweep ...` | Parameter sensitivity analysis |
+
+## Key Dedupe Flags
+
+| Flag | Description |
+|------|-------------|
+| `--llm-auto` | Auto-enable LLM scorer + memory when API key available |
+| `--anomalies` | Detect fake/suspicious records |
+| `--preview` | Show what will change before writing |
+| `--diff` / `--diff-html` | Before/after change report |
+| `--dashboard` | Data quality dashboard (HTML) |
+| `--html-report` | Detailed match report with charts |
+| `--chunked` | Large dataset mode |
+| `--llm-boost` | LLM-powered accuracy boost |
+| `s3://` / `gs://` / `az://` | Cloud storage ingest |
+| `--daemon` | Run watch mode as a background service with health endpoint |
