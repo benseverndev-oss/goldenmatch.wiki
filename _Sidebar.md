@@ -42,6 +42,7 @@
 - [GPU & Vertex AI](GPU-Routing)
 - [REST API](Rest-Api)
 - [Interactive TUI](Interactive-TUI)
+- [Web UI](Web-UI) · *new in v1.7*
 - [Evaluation](Evaluation)
 
 **Reference**
