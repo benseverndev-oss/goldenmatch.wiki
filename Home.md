@@ -8,12 +8,25 @@ goldenmatch demo
 goldenmatch setup
 ```
 
+## What's new in v1.8
+
+The **[Auto-Config Controller](Auto-Config-Controller.md)** ships zero-config that beats hand-tuned on multiple benchmarks. Hand it a DataFrame; it picks the blocking strategy, scoring weights, threshold, standardization rules, and (when an API key is available) per-pair LLM scoring on borderline pairs. Iterates on stage-emitted complexity signals until convergence and surfaces a typed audit trail of which rules fired and why.
+
+| Dataset | F1 (zero-config v1.8) | Hand-tuned ceiling |
+|---|---|---|
+| DBLP-ACM | 0.964 | 0.918 (above ceiling) |
+| Febrl3 | 0.944 | 0.971 (97% of ceiling) |
+| NCVR | 0.972 | — |
+
+See the [release notes](https://github.com/benzsevern/goldenmatch/releases/tag/v1.8.0).
+
 ## Getting Started
 
 | Page | What you'll learn |
 |------|-------------------|
 | [Installation](Installation.md) | pip install with optional extras |
 | [Quick Start](Quick-Start.md) | 5 usage scenarios from zero-config to database sync |
+| [Auto-Config Controller](Auto-Config-Controller.md) | Zero-config, controller iteration, refit rules, audit trail (v1.8) |
 | [Interactive TUI](Interactive-TUI.md) | Gold-themed terminal UI with keyboard shortcuts |
 
 ## Core Concepts
