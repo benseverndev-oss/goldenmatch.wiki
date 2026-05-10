@@ -88,9 +88,48 @@ Phone-shaped, email-shaped, name-shaped, address-shaped, zip, and state columns 
 | DBLP-ACM (cross-source) | **0.964** | Above 0.918 hand-tuned ceiling per [Benchmarks](Benchmarks.md) |
 | Febrl3 (single-source) | **0.944** | 97% of 0.971 hand-tuned ceiling |
 | NCVR (corruption GT) | **0.972** | First measurement |
-| DQbench ER (no LLM) | **62.87** | Up from 46.24 hand-tuned-without-LLM |
+| DQbench ER (no LLM) | **91.04** | Up from 62.87 hand-tuned-without-LLM (v1.8) — see v1.9–v1.12 progression below |
+
+### DQbench progression (v1.8 → v1.12, no LLM)
+
+| Version | Composite | T1 | T2 | T3 | Headline change |
+|---|---|---|---|---|---|
+| v1.8 | 62.87 | 89.3 | 58.7 | 53.8 | Introspective controller (baseline) |
+| v1.9 | 62.87 | 89.3 | 58.7 | 53.8 | Best-effort commit + virtual-v0 (parity recovery from premise drift) |
+| v1.10 | 66.91 | 88.9 | **69.0** | 53.8 | 5 indicators + corruption_normalize (T2 +10.3pp) |
+| v1.11 | 66.99 | 88.9 | 69.0 | 53.8 | NE infrastructure shipped; no measurable movement (foundation for v1.12) |
+| v1.12 | **91.04** | 89.3 | **97.5** | **85.5** | Path Y: NE on exact matchkeys (T2 +28.5pp, T3 +31.7pp) |
 
 See [Benchmarks](Benchmarks.md) for full breakdowns.
+
+## Negative evidence (v1.11 + v1.12)
+
+When an exact matchkey would otherwise emit a false positive (same email shared across distinct entities, etc.), `negative_evidence` lets the controller subtract a penalty when secondary fields disagree:
+
+```yaml
+matchkeys:
+  - name: identity_email
+    type: exact
+    threshold: 0.5    # required when negative_evidence is set
+    fields:
+      - field: email
+        transforms: [lowercase]
+        scorer: exact
+        weight: 1.0
+    negative_evidence:
+      - field: phone
+        transforms: [digits_only]
+        scorer: exact
+        threshold: 0.4
+        penalty: 0.3
+      - field: address
+        transforms: []
+        scorer: token_sort
+        threshold: 0.4
+        penalty: 0.4
+```
+
+Auto-config populates this automatically: `promote_negative_evidence` walks all matchkeys at config-build time and adds NE for high-identity-prior columns (email/phone/address etc.) that aren't already participating positively. T3-class adversarial datasets where the same email is shared across distinct people — same name, different phone, different address — get filtered at the exact matchkey level via cumulative NE penalty.
 
 ## Disabling the controller
 
@@ -108,7 +147,9 @@ Or pass an explicit `config` to `dedupe_df`/`match_df` to bypass auto-config ent
 The controller is implemented in:
 - `goldenmatch/core/autoconfig_controller.py` — iteration loop, sample selection, finalize
 - `goldenmatch/core/autoconfig_policy.py` — `RefitPolicy` protocol, `HeuristicRefitPolicy`, `LLMRefitPolicy`
-- `goldenmatch/core/autoconfig_rules.py` — 10 ordered refit rules
+- `goldenmatch/core/autoconfig_rules.py` — 14 ordered refit rules (10 + 3 indicator-aware in v1.10 + 1 clustered-identity-guard in v1.11)
+- `goldenmatch/core/autoconfig_negative_evidence.py` — eager `promote_negative_evidence` rule + `_pick_scorer_for_column` (v1.11+v1.12)
+- `goldenmatch/core/scorer.py` — `_apply_negative_evidence` (weighted matchkeys, v1.11) + `_apply_negative_evidence_to_exact_pairs` (Path Y post-filter, v1.12)
 - `goldenmatch/core/complexity_profile.py` — typed sub-profiles + rollup
 - `goldenmatch/core/profile_emitter.py` — thread-local emitter stack
 - `goldenmatch/core/autoconfig_history.py` — audit trail

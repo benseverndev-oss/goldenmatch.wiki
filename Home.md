@@ -8,17 +8,20 @@ goldenmatch demo
 goldenmatch setup
 ```
 
-## What's new in v1.8
+## What's new in v1.12
 
-The **[Auto-Config Controller](Auto-Config-Controller.md)** ships zero-config that beats hand-tuned on multiple benchmarks. Hand it a DataFrame; it picks the blocking strategy, scoring weights, threshold, standardization rules, and (when an API key is available) per-pair LLM scoring on borderline pairs. Iterates on stage-emitted complexity signals until convergence and surfaces a typed audit trail of which rules fired and why.
+**Path Y (negative evidence on exact matchkeys)** delivers the largest single-release jump in suite history. DQbench ER composite **66.99 → 91.04** (+24.05pp) by filtering adversarial-collision pairs at the exact matchkey level — same name+email shared across distinct entities now get scrubbed when phone+address disagree.
 
-| Dataset | F1 (zero-config v1.8) | Hand-tuned ceiling |
+| Dataset | F1 (zero-config v1.12) | Hand-tuned ceiling |
 |---|---|---|
 | DBLP-ACM | 0.964 | 0.918 (above ceiling) |
 | Febrl3 | 0.944 | 0.971 (97% of ceiling) |
 | NCVR | 0.972 | — |
+| DQbench ER (no LLM) | **91.04** | 95.30 (with LLM) |
 
-See the [release notes](https://github.com/benzsevern/goldenmatch/releases/tag/v1.8.0).
+DQbench tier breakdown: T1 89.3% / T2 **97.5%** / T3 **85.5%**. v1.10 + v1.11 + v1.12 progression documented on the [Auto-Config Controller](Auto-Config-Controller.md) page.
+
+See release notes: [v1.10.0](https://github.com/benzsevern/goldenmatch/releases/tag/v1.10.0) (5 indicators), [v1.11.0](https://github.com/benzsevern/goldenmatch/releases/tag/v1.11.0) (NE foundation), [v1.12.0](https://github.com/benzsevern/goldenmatch/releases/tag/v1.12.0) (Path Y).
 
 ## Getting Started
 
@@ -26,7 +29,7 @@ See the [release notes](https://github.com/benzsevern/goldenmatch/releases/tag/v
 |------|-------------------|
 | [Installation](Installation.md) | pip install with optional extras |
 | [Quick Start](Quick-Start.md) | 5 usage scenarios from zero-config to database sync |
-| [Auto-Config Controller](Auto-Config-Controller.md) | Zero-config, controller iteration, refit rules, audit trail (v1.8) |
+| [Auto-Config Controller](Auto-Config-Controller.md) | Zero-config, controller iteration, refit rules, indicators, negative evidence (v1.8 → v1.12) |
 | [Interactive TUI](Interactive-TUI.md) | Gold-themed terminal UI with keyboard shortcuts |
 
 ## Core Concepts

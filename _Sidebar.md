@@ -18,7 +18,7 @@
 **Getting Started**
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
-- [Auto-Config Controller](Auto-Config-Controller) · *new in v1.8*
+- [Auto-Config Controller](Auto-Config-Controller) · *enhanced through v1.12*
 - [Configuration](Configuration)
 - [Verification](Verification) · *new in v1.5*
 - [CLI Reference](CLI-Reference)
