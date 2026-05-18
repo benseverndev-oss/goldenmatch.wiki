@@ -39,13 +39,17 @@ See [Comparison with Other Tools](Comparison) for a full feature-by-feature brea
 
 Measured on a laptop (17GB RAM, no GPU) with exact + fuzzy matching, blocking, clustering, and golden record generation:
 
-| Records | Time | Throughput | Pairs Found | Memory |
-|---------|------|------------|-------------|--------|
-| 1,000 | 0.2s | 5,500 rec/s | 210 | 101 MB |
-| 10,000 | 1.4s | 7,300 rec/s | 7,000 | 123 MB |
-| 100,000 | 12s | **8,200 rec/s** | 571,000 | 544 MB |
+| Records | Time | Throughput | Pairs Found | Memory | Notes |
+|---------|------|------------|-------------|--------|-------|
+| 1,000 | 0.2s | 5,500 rec/s | 210 | 101 MB | laptop |
+| 10,000 | 1.4s | 7,300 rec/s | 7,000 | 123 MB | laptop |
+| 100,000 | 12s | **8,200 rec/s** | 571,000 | 544 MB | laptop |
+| 1,000,000 | ~43 min | ~390 rec/s | 836K clusters | 9.98 GB | `ubuntu-latest` 4c/16GB (v1.x scale audit) |
+| **5,000,000** | **9.94 min** | **~8,400 rec/s** | **1.67M multi-member clusters** | **6.4 GB** | `large-new-64GB` 16c/64GB, `backend="bucket"` (v1.16.0) |
 
 Near-linear scaling: throughput stays consistent as data grows. Memory usage scales linearly.
+
+**v1.16.0 5M-on-one-node breakthrough.** The bucket backend completes 5M dedupe in under 10 minutes at 6.4 GB peak RSS where the pre-v1.16 chunked path was hanging at 63 GB plateau on the same fixture. Pass `backend="bucket"` or let the v3 planner auto-pick it on 16-core / 32+ GB Linux nodes. See [CHANGELOG.md](https://github.com/benseverndev-oss/goldenmatch/blob/main/packages/python/goldenmatch/CHANGELOG.md#1160---2026-05-18) and `examples/at_scale_bucket_backend.py`.
 
 ### Pipeline Bottlenecks (at 100K records)
 
